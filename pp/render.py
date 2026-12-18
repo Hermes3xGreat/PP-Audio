@@ -4,6 +4,7 @@ import numpy as np
 from . import books, speech
 
 SR = 24000
+SHORT = 70          # chars: replies shorter than this are rendered with context
 CAST = json.load(open(os.path.join(os.path.dirname(__file__), "..", "cast.json")))
 
 def spec_key(spec):
@@ -35,6 +36,32 @@ class Engine:
                     toks.append((t.text, off + t.start_ts, off + t.end_ts))
             out.append(a); off += len(a) / SR
         return (np.concatenate(out) if out else np.zeros(0, np.float32)), toks
+
+def _tail(text, n=150):
+    """Last sentence (or two) of a spoken line, at most n chars, to prime the voice."""
+    sents = re.split(r"(?<=[.?!;:])\s+", text.strip())
+    out = sents[-1]
+    if len(out) < 40 and len(sents) > 1:
+        out = sents[-2] + " " + out
+    return out[-n:].strip()
+
+def say_ctx(eng, text, spec, speed, ctx):
+    """Short replies ('Certainly.') sound flat and identical when synthesised alone: the model picks its
+    style from the utterance length and has no context. Speak the previous line's tail first, in the
+    same voice, then cut the audio back to where the reply starts."""
+    if not ctx:
+        return eng.say(text, spec, speed)
+    a, kt = eng.say(ctx + " " + text, spec, speed)
+    cl = len(speech.letters(ctx)); acc, cut, k0 = 0, None, 0
+    for n, (t, st, en) in enumerate(kt):
+        if acc >= cl:
+            cut, k0 = st, n; break
+        acc += len(speech.letters(t))
+    if cut is None or acc != cl and acc < cl:
+        return eng.say(text, spec, speed)
+    cut = max(0.0, cut - 0.06)
+    a2 = a[int(cut * SR):]
+    return a2, [(t, st - cut, en - cut) for t, st, en in kt[k0:]]
 
 def allowed_speakers(key, parts):
     c = collections.Counter()
@@ -101,7 +128,7 @@ def render_part(eng, key, pi, part, parts_all, log=print):
                 seen.append(n)
     voices = assign_voices(key, seen)
     gaps = CAST["gap_ms"]; speed = CAST["speed"]
-    audio, t, prev = [], 0.0, None
+    audio, t, prev, prev_text = [], 0.0, None, None
     entries, bad = [], 0
     def put(a):
         nonlocal t
@@ -113,10 +140,12 @@ def render_part(eng, key, pi, part, parts_all, log=print):
             silence(gaps["speaker_change"] if who != prev else gaps["paragraph"])
         prev = who
         starts = {}
+        this_text = " ".join(x["s"] for x in toks if x["s"])
         line_t0 = t
         for ci, idxs in enumerate(speech.chunk(toks)):
             text = " ".join(toks[i]["s"] for i in idxs)
-            a, kt = eng.say(text, voices[who], speed)
+            short = len(text) < SHORT and prev_text is not None and os.environ.get("PP_CTX", "1") != "0"
+            a, kt = say_ctx(eng, text, voices[who], speed, _tail(prev_text) if short else None)
             res, ok = align(toks, idxs, kt, t, len(a) / SR)
             bad += (not ok)
             for i, s in res.items():
@@ -124,6 +153,7 @@ def render_part(eng, key, pi, part, parts_all, log=print):
             put(a)
             if ci < len(speech.chunk(toks)) - 1:
                 silence(gaps["chunk"])
+        prev_text = this_text or prev_text
         w, nxt = [None] * len(toks), None        # silent tokens take the next spoken start
         for i in range(len(toks) - 1, -1, -1):
             if i in starts:

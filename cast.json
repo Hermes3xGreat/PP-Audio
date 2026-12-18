@@ -1,9 +1,9 @@
 {
   "_note": "Provisional cast. Voice spec = {voice_name: weight}. Chosen after the numbered auditions; change here, then re-render.",
-  "speed": 0.92,
+  "speed": 1.0,
   "fixed": {
-    "Socrates":   {"bm_george": 0.55, "bm_lewis": 0.45},
-    "Athenian":   {"bm_george": 0.55, "bm_lewis": 0.45},
+    "Socrates":   {"bm_george": 1.0},
+    "Athenian":   {"bm_george": 1.0},
     "Alcibiades": {"am_michael": 1.0}
   },
   "reader_default": "Socrates",
