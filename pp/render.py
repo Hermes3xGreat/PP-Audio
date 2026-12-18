@@ -82,8 +82,20 @@ def allowed_speakers(key, parts):
                 c[m.group(1).strip().rstrip(":").strip()] += 1
     return {n for n in c if n not in speech.FALSE_LABELS and n.strip(".") == n}
 
+def speaker_map(key):
+    fn = os.path.join(os.path.dirname(__file__), "..", "speakers", key + ".json")
+    return {int(k): v for k, v in json.load(open(fn))["lines"].items()} if os.path.exists(fn) else None
+
+def line_speaker(key, ln, allowed, reader, smap):
+    """-> (speaker, tokens). A speakers/<key>.json file (unlabelled dialogues) overrides label parsing."""
+    if smap is not None:
+        _, toks = speech.analyse(ln["html"], set())
+        return smap.get(ln["i"], reader), toks
+    sp, toks = speech.analyse(ln["html"], allowed)
+    return sp or reader, toks
+
 def assign_voices(key, speakers_in_order):
-    fixed = CAST["fixed"]; old = list(CAST["pool"]); young_pool = list(CAST["pool_young"])
+    fixed = {**CAST["fixed"], **CAST.get("by_work", {}).get(key, {}).get("fixed", {})}; old = list(CAST["pool"]); young_pool = list(CAST["pool_young"])
     young = set(CAST["young"].get(key, CAST["young"]["_default"]))
     used = {spec_key(v) for n, v in fixed.items() if n in speakers_in_order}
     voices, ki = {}, 0
@@ -129,18 +141,18 @@ def align(tokens, idxs, kt, seg_start, seg_dur):
 def render_part(eng, key, pi, part, parts_all, log=print):
     allowed = allowed_speakers(key, parts_all)
     reader = CAST["readers"].get(key, CAST["reader_default"])
+    smap = speaker_map(key)
     lines = []
     for ln in part["lines"]:
-        sp, toks = speech.analyse(ln["html"], allowed)
-        lines.append((ln, sp or reader, toks))
+        who, toks = line_speaker(key, ln, allowed, reader, smap)
+        lines.append((ln, who, toks))
     order = []
     for ln in parts_all:
         pass
     seen = []
     for p in parts_all:                       # voice assignment stable across all parts of a work
         for ln in p["lines"]:
-            sp, _ = speech.analyse(ln["html"], allowed)
-            n = sp or reader
+            n, _ = line_speaker(key, ln, allowed, reader, smap)
             if n not in seen:
                 seen.append(n)
     voices = assign_voices(key, seen)

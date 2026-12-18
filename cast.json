@@ -88,6 +88,21 @@
    "Ctesippus",
    "Dionysodorus"
   ],
-  "laws-b": []
- }
+  "laws-b": [],
+  "parm-b": [
+   "Adeimantus",
+   "Aristoteles"
+  ]
+ },
+ "by_work": {
+  "parm-b": {
+   "fixed": {
+    "Socrates": {
+     "bm_george": 0.5,
+     "am_echo": 0.5
+    }
+   }
+  }
+ },
+ "_note2": "Parmenides: young Socrates = George 50 + Echo 50 (user's pick Y1, 2026-12-17); speakers come from speakers/parm-b.json because the text has no labels."
 }

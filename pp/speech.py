@@ -37,6 +37,9 @@ def _silent_mask(text, label_len):
         if NOTE_RE.match(inner) and (not inner.lower().startswith("or") or CAP_OR.match(inner)):
             for k in range(m.start(), m.end()):
                 mask[k] = True
+    for m in re.finditer(r"(?<!\S)\d+\.[a-z]\.(?!\S)", text):          # hypothesis labels "1.a." (Parmenides)
+        for k in range(m.start(), m.end()):
+            mask[k] = True
     for m in re.finditer(r"\[[^\]]*\]", text):
         for k in range(m.start(), m.end()):
             mask[k] = True
