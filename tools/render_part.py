@@ -6,17 +6,31 @@ from pp import books, render, r2
 ap = argparse.ArgumentParser()
 ap.add_argument("key"); ap.add_argument("part", default="all")
 ap.add_argument("--limit-lines", type=int, default=0); ap.add_argument("--out", default="out")
+ap.add_argument("--lines", default="", help="lo:hi - render only these lines into the cache, no assembly")
+ap.add_argument("--segment", type=int, default=0, help="render in child processes of N lines (bounds memory, resumable)")
 a = ap.parse_args()
 parts = books.parts(a.key)
 want = range(len(parts)) if a.part == "all" else [int(a.part)]
-eng = render.Engine()
 os.makedirs(a.out, exist_ok=True)
+import subprocess
+def run_segments(pi, n_lines):
+    for lo in range(0, n_lines, a.segment):
+        subprocess.run([sys.executable, __file__, a.key, str(pi), "--lines", f"{lo}:{lo+a.segment}"], check=True)
+if a.lines:
+    lo, hi = map(int, a.lines.split(":"))
+    eng = render.Engine(); pi = int(a.part)
+    render.render_part(eng, a.key, pi, parts[pi], parts, lo, hi, assemble=False)
+    sys.exit(0)
+if a.segment:
+    for pi in want:
+        run_segments(pi, len(parts[pi]["lines"]))
+eng = None if a.segment else render.Engine()
 for pi in want:
     part = dict(parts[pi])
     if a.limit_lines:
         part["lines"] = part["lines"][:a.limit_lines]
     t0 = time.time()
-    wav, tim = render.render_part(eng, a.key, pi, part, parts)
+    wav, tim = render.render_part(eng or render.Engine(), a.key, pi, part, parts)
     stem = f"{a.key}" + (f"-{pi+1}" if len(parts) > 1 else "")
     m4a, js = os.path.join(a.out, stem + ".m4a"), os.path.join(a.out, stem + ".json")
     render.encode_m4a(wav, m4a)

@@ -138,7 +138,13 @@ def align(tokens, idxs, kt, seg_start, seg_dur):
             res[i] = seg_start + (pos / max(total, 1)) * seg_dur; pos += L
     return res, ok
 
-def render_part(eng, key, pi, part, parts_all, log=print):
+def _sig(text, spec, speed, ctx):
+    import hashlib
+    return hashlib.sha1(json.dumps([text, spec_key(spec), speed, ctx, _LEX], sort_keys=True).encode()).hexdigest()[:16]
+
+def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/render", assemble=True, log=print):
+    """Render lines lo..hi of a part into the per-line cache (resumable), then (assemble=True) join them.
+    Each cached line = int16 audio + printed-word start times relative to the line start."""
     allowed = allowed_speakers(key, parts_all)
     reader = CAST["readers"].get(key, CAST["reader_default"])
     smap = speaker_map(key)
@@ -146,9 +152,6 @@ def render_part(eng, key, pi, part, parts_all, log=print):
     for ln in part["lines"]:
         who, toks = line_speaker(key, ln, allowed, reader, smap)
         lines.append((ln, who, toks))
-    order = []
-    for ln in parts_all:
-        pass
     seen = []
     for p in parts_all:                       # voice assignment stable across all parts of a work
         for ln in p["lines"]:
@@ -156,39 +159,58 @@ def render_part(eng, key, pi, part, parts_all, log=print):
             if n not in seen:
                 seen.append(n)
     voices = assign_voices(key, seen)
-    gaps = CAST["gap_ms"]; speed = CAST["speed"]
-    audio, t, prev, prev_text = [], 0.0, None, None
-    entries, bad = [], 0
-    def put(a):
-        nonlocal t
-        audio.append(a); t += len(a) / SR
-    def silence(ms):
-        put(np.zeros(int(SR * ms / 1000), np.float32))
-    for ln, who, toks in lines:
-        if prev is not None:
-            silence(gaps["speaker_change"] if who != prev else gaps["paragraph"])
-        prev = who
-        starts = {}
+    speed = CAST["speed"]
+    cdir = os.path.join(cache_dir, f"{key}-{pi}"); os.makedirs(cdir, exist_ok=True)
+    hi = len(lines) if hi is None else hi
+    prev_text, todo = None, 0
+    for k, (ln, who, toks) in enumerate(lines):
         this_text = " ".join(x["s"] for x in toks if x["s"])
-        line_t0 = t
-        for ci, idxs in enumerate(speech.chunk(toks)):
-            text = " ".join(toks[i]["s"] for i in idxs)
-            short = len(text) < SHORT and prev_text is not None and os.environ.get("PP_CTX", "1") != "0"
-            a, kt = say_ctx(eng, text, voices[who], speed, _tail(prev_text) if short else None)
-            res, ok = align(toks, idxs, kt, t, len(a) / SR)
-            bad += (not ok)
-            for i, s in res.items():
-                starts[i] = s
-            put(a)
-            if ci < len(speech.chunk(toks)) - 1:
-                silence(gaps["chunk"])
-        prev_text = this_text or prev_text
-        w, nxt = [None] * len(toks), None        # silent tokens take the next spoken start
-        for i in range(len(toks) - 1, -1, -1):
-            if i in starts:
-                nxt = starts[i]
-            w[i] = nxt if nxt is not None else t
-        entries.append({"i": ln["i"], "st": ln["st"], "t": round((w[0] if w else line_t0) * 1000), "w": [round(x * 1000) for x in w]})
+        chunks = speech.chunk(toks)
+        ctx_text = _tail(prev_text) if prev_text is not None and os.environ.get("PP_CTX", "1") != "0" else None
+        sig = _sig(this_text, voices[who], speed, ctx_text if len(this_text) < SHORT * max(len(chunks), 1) else None)
+        fn = os.path.join(cdir, f"{ln['i']}.npz")
+        prev_text_for_next = this_text or prev_text
+        if lo <= k < hi:
+            have = os.path.exists(fn) and str(np.load(fn)["sig"]) == sig
+            if not have:
+                t, starts, audio, bad = 0.0, {}, [], 0
+                for ci, idxs in enumerate(chunks):
+                    text = " ".join(toks[i]["s"] for i in idxs)
+                    short = len(text) < SHORT and ctx_text is not None
+                    a, kt = say_ctx(eng, text, voices[who], speed, ctx_text if short else None)
+                    res, ok = align(toks, idxs, kt, t, len(a) / SR)
+                    bad += (not ok)
+                    starts.update(res)
+                    audio.append(a); t += len(a) / SR
+                    if ci < len(chunks) - 1:
+                        z = np.zeros(int(SR * CAST["gap_ms"]["chunk"] / 1000), np.float32); audio.append(z); t += len(z) / SR
+                w, nxt = [0.0] * len(toks), None        # silent tokens take the next spoken start
+                for i in range(len(toks) - 1, -1, -1):
+                    if i in starts:
+                        nxt = starts[i]
+                    w[i] = nxt if nxt is not None else t
+                wav = np.concatenate(audio) if audio else np.zeros(0, np.float32)
+                np.savez(fn + ".tmp.npz", a=(np.clip(wav, -1, 1) * 32767).astype(np.int16), w=np.array(w, np.float32),
+                         bad=bad, sig=sig)
+                os.replace(fn + ".tmp.npz", fn)
+                todo += 1
+        prev_text = prev_text_for_next
+    log(f"cached lines {lo}-{hi} of {len(lines)} ({todo} newly rendered)")
+    if not assemble:
+        return None, None
+    gaps = CAST["gap_ms"]
+    audio, t, prev, entries, bad = [], 0.0, None, [], 0
+    for ln, who, toks in lines:
+        z = np.load(os.path.join(cdir, f"{ln['i']}.npz"))
+        a = z["a"].astype(np.float32) / 32767
+        if prev is not None:
+            g = np.zeros(int(SR * (gaps["speaker_change"] if who != prev else gaps["paragraph"]) / 1000), np.float32)
+            audio.append(g); t += len(g) / SR
+        prev = who
+        w = [round((t + float(x)) * 1000) for x in z["w"]]
+        entries.append({"i": ln["i"], "st": ln["st"], "t": w[0] if w else round(t * 1000), "w": w})
+        bad += int(z["bad"])
+        audio.append(a); t += len(a) / SR
     wav = np.concatenate(audio) if audio else np.zeros(0, np.float32)
     return wav, {"v": 2, "key": key, "part": pi, "title": part["title"], "dur": round(len(wav) / SR * 1000),
                  "voices": {n: spec_key(v) for n, v in voices.items()}, "misaligned_chunks": bad, "entries": entries}
