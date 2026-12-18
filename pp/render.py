@@ -94,6 +94,20 @@ def line_speaker(key, ln, allowed, reader, smap):
     sp, toks = speech.analyse(ln["html"], allowed)
     return sp or reader, toks
 
+def assign_lines(key, lines, allowed, reader, smap):
+    """-> [(line, speaker, tokens)]. A line with no label CONTINUES the previous speaker (a speech running over several
+    paragraphs, a quoted poem, Lysias' speech read by Phaedrus); only before any label does the default reader speak."""
+    out, cur = [], None
+    for ln in lines:
+        if smap is not None:
+            _, toks = speech.analyse(ln["html"], set()); who = smap.get(ln["i"], reader)
+        else:
+            sp, toks = speech.analyse(ln["html"], allowed)
+            if sp: cur = sp
+            who = cur or reader
+        out.append((ln, who, toks))
+    return out
+
 def assign_voices(key, speakers_in_order):
     fixed = {**CAST["fixed"], **CAST.get("by_work", {}).get(key, {}).get("fixed", {})}; old = list(CAST["pool"]); young_pool = list(CAST["pool_young"])
     young = set(CAST["young"].get(key, CAST["young"]["_default"]))
@@ -148,14 +162,10 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
     allowed = allowed_speakers(key, parts_all)
     reader = CAST["readers"].get(key, CAST["reader_default"])
     smap = speaker_map(key)
-    lines = []
-    for ln in part["lines"]:
-        who, toks = line_speaker(key, ln, allowed, reader, smap)
-        lines.append((ln, who, toks))
+    lines = assign_lines(key, part["lines"], allowed, reader, smap)
     seen = []
     for p in parts_all:                       # voice assignment stable across all parts of a work
-        for ln in p["lines"]:
-            n, _ = line_speaker(key, ln, allowed, reader, smap)
+        for _, n, _ in assign_lines(key, p["lines"], allowed, reader, smap):
             if n not in seen:
                 seen.append(n)
     voices = assign_voices(key, seen)
