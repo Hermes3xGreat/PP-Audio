@@ -7,6 +7,16 @@ SR = 24000
 SHORT = 70          # chars: replies shorter than this are rendered with context
 CAST = json.load(open(os.path.join(os.path.dirname(__file__), "..", "cast.json")))
 
+import re as _re
+_LEX = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lexicon.json")))
+_LEX = {k: v for k, v in _LEX.items() if not k.startswith("_")}
+_LEX_RE = _re.compile(r"\b(" + "|".join(sorted(map(_re.escape, _LEX), key=len, reverse=True)) + r")\b")
+
+def apply_lexicon(text):
+    """Pin the pronunciation of names (misaki inline phonemes). Token text stays the plain word,
+    so the letter alignment is unaffected."""
+    return _LEX_RE.sub(lambda m: f"[{m.group(1)}](/{_LEX[m.group(1)]}/)", text)
+
 def spec_key(spec):
     return "+".join(f"{k}:{v}" for k, v in sorted(spec.items()))
 
@@ -29,7 +39,7 @@ class Engine:
     def say(self, text, spec, speed):
         """-> (audio float32, [(token_text, start_s, end_s)])"""
         out, toks, off = [], [], 0.0
-        for r in self.pipe(text, voice=self.voice(spec), speed=speed, split_pattern=None):
+        for r in self.pipe(apply_lexicon(text), voice=self.voice(spec), speed=speed, split_pattern=None):
             a = r.audio.numpy().astype(np.float32)
             for t in (r.tokens or []):
                 if t.start_ts is not None and t.end_ts is not None and speech.letters(t.text):
