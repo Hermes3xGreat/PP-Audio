@@ -1,0 +1,8 @@
+{"samples": [
+ {"id": "S1-george55-lewis45", "work": "apol-b", "voice": {"bm_george": 0.55, "bm_lewis": 0.45}},
+ {"id": "S2-george-only", "work": "apol-b", "voice": {"bm_george": 1.0}},
+ {"id": "S3-george60-fable40", "work": "apol-b", "voice": {"bm_george": 0.6, "bm_fable": 0.4}},
+ {"id": "S4-lewis-only", "work": "apol-b", "voice": {"bm_lewis": 1.0}},
+ {"id": "S5-george50-daniel50", "work": "apol-b", "voice": {"bm_george": 0.5, "bm_daniel": 0.5}},
+ {"id": "S6-george55-lewis45-natural-pace", "work": "apol-b", "voice": {"bm_george": 0.55, "bm_lewis": 0.45}, "speed": 1.0}
+]}

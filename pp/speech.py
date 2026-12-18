@@ -1,0 +1,91 @@
+"""Printed text -> spoken text, keeping a per-printed-word map (read-along needs it).
+
+A printed token is any whitespace-separated word of the page text (speaker labels included,
+exactly as the reader tokenises). Each gets a spoken form, or '' when it is not read aloud
+(speaker labels, editor's notes, brackets, figure labels). Silent tokens take the timing of the
+next spoken one."""
+import re
+from num2words import num2words
+
+LABEL_RE = re.compile(r'^<span class="speaker-label">([^<]*)</span>')
+FALSE_LABELS = {"Again", "Thus", "Truthfulness", "Impossible", "True.", "Good.", "Yes", "No", "Certainly"}
+NOTE_RE = re.compile(
+    r"^(?:compare|cp\.?|cf\.?|greek\b|i\.e\.|il\.?|od\.?|iliad\b|odyssey\b|Or\b|The reading|In allusion|"
+    r"A fragment|See\b|Sc\.|Lit\.|Literally|Works and Days|Probably\b|Perhaps\b|Read\b|\d+$)", re.I)
+CAP_OR = re.compile(r"^Or\b")           # capital "Or," opens an editor's alternative; lowercase "or" is Plato's
+ABBR = {"etc.": "et cetera", "viz.": "namely", "i.e.": "that is", "e.g.": "for example", "cp.": "compare",
+        "Dr.": "Doctor", "St.": "Saint", "Mr.": "Mister"}
+
+def split_label(html, allowed):
+    m = LABEL_RE.match(html)
+    if not m:
+        return None
+    name = m.group(1).strip().rstrip(":").strip()
+    return name if name in allowed else None
+
+def plain(html):
+    t = re.sub(r"<br\s*/?>", " ", html)
+    t = re.sub(r'<span class="hv-steph">[^<]*</span>', "", t)
+    return re.sub(r"<[^>]+>", "", t).replace("\u00a0", " ")
+
+def _silent_mask(text, label_len):
+    mask = [False] * len(text)
+    for k in range(label_len):
+        mask[k] = True
+    for m in re.finditer(r"\([^()]*\)", text):
+        inner = m.group(0)[1:-1].strip()
+        if NOTE_RE.match(inner) and (not inner.lower().startswith("or") or CAP_OR.match(inner)):
+            for k in range(m.start(), m.end()):
+                mask[k] = True
+    for m in re.finditer(r"\[[^\]]*\]", text):
+        for k in range(m.start(), m.end()):
+            mask[k] = True
+    return mask
+
+def _speak(part):
+    part = part.replace("*", "").replace("†", "").replace("‡", "")
+    low = part.lower()
+    for k, v in ABBR.items():
+        if low == k or low.rstrip(",;:)") == k:
+            return v + part[len(k):]
+    def num(m):
+        s = m.group(0).replace(",", "")
+        try:
+            return " " + num2words(int(s)).replace("-", " ").replace(",", "") + " "
+        except Exception:
+            return m.group(0)
+    part = re.sub(r"\d[\d,]*\d|\d", num, part)
+    return re.sub(r"\s+", " ", part).strip()
+
+def analyse(html, allowed):
+    """-> (speaker or None, tokens[{p: printed, s: spoken}])"""
+    speaker = split_label(html, allowed)
+    text = plain(html)
+    label_len = 0
+    if speaker is not None:
+        lm = re.match(r"\s*" + re.escape(speaker) + r"\s*:", text)
+        label_len = len(lm.group(0)) if lm else 0
+    mask = _silent_mask(text, label_len)
+    toks = []
+    for m in re.finditer(r"\S+", text):
+        kept = "".join(c for c, s in zip(text[m.start():m.end()], mask[m.start():m.end()]) if not s)
+        spoken = _speak(kept) if kept.strip() else ""
+        toks.append({"p": m.group(0), "s": spoken})
+    return speaker, toks
+
+def letters(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+def chunk(tokens, limit=380):
+    """Group consecutive spoken tokens into sentence-ish chunks. -> list of lists of token indices."""
+    chunks, cur, size = [], [], 0
+    for k, t in enumerate(tokens):
+        if not t["s"]:
+            continue
+        cur.append(k); size += len(t["s"]) + 1
+        end = re.search(r"[.?!;:][\"'”’)]*$", t["s"]) is not None
+        if (end and size >= 160) or size >= limit and (t["s"].endswith(",") or end) or size >= limit + 120:
+            chunks.append(cur); cur, size = [], 0
+    if cur:
+        chunks.append(cur)
+    return chunks
