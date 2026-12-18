@@ -162,12 +162,13 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
     allowed = allowed_speakers(key, parts_all)
     reader = CAST["readers"].get(key, CAST["reader_default"])
     smap = speaker_map(key)
-    lines = assign_lines(key, part["lines"], allowed, reader, smap)
+    every = assign_lines(key, [ln for p in parts_all for ln in p["lines"]], allowed, reader, smap)   # carry-over runs across parts
+    mine = {id(ln) for ln in part["lines"]}
+    lines = [e for e in every if id(e[0]) in mine]
     seen = []
-    for p in parts_all:                       # voice assignment stable across all parts of a work
-        for _, n, _ in assign_lines(key, p["lines"], allowed, reader, smap):
-            if n not in seen:
-                seen.append(n)
+    for _, n, _ in every:                     # voice assignment stable across all parts of a work
+        if n not in seen:
+            seen.append(n)
     voices = assign_voices(key, seen)
     cnt = {}
     for _, w, _ in lines: cnt[w] = cnt.get(w, 0) + 1
