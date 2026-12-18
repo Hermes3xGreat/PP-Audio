@@ -31,6 +31,17 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: hf-kokoro-v1 }
+      - name: ffmpeg
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -version | head -1
+      # rendered lines are kept even if a later step fails, so a rerun resumes instead of starting over
+      - name: Restore rendered lines
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/render
+          key: lines-${{ matrix.key }}-${{ matrix.part }}-${{ github.run_id }}
+          restore-keys: lines-${{ matrix.key }}-${{ matrix.part }}-
       - run: |
           pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
@@ -41,3 +52,25 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
         run: python tools/render_part.py ${{ matrix.key }} ${{ matrix.part }} --segment 8
+      - name: Keep rendered lines (only when the job failed)
+        if: failure()
+        uses: actions/cache/save@v4
+        with:
+          path: cache/render
+          key: lines-${{ matrix.key }}-${{ matrix.part }}-${{ github.run_id }}
+  catalog:
+    needs: render
+    if: always() && needs.render.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install boto3
+      - name: Rebuild catalog.json from what is in the bucket
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python tools/make_catalog.py --r2

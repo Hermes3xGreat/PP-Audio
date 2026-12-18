@@ -1,0 +1,35 @@
+name: Deploy audio Worker
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Deploy
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy
+      - name: Make a signing secret the first time only
+        working-directory: worker
+        run: |
+          if ! npx --yes wrangler@4 secret list | grep -q TOKEN_SECRET; then
+            openssl rand -hex 32 | npx --yes wrangler@4 secret put TOKEN_SECRET
+          fi
+      - name: Optional secrets
+        working-directory: worker
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          ANDROID_PACKAGE: ${{ secrets.ANDROID_PACKAGE }}
+          BUNDLE_ID: ${{ secrets.BUNDLE_ID }}
+        run: |
+          for n in GOOGLE_SA_JSON ANDROID_PACKAGE BUNDLE_ID; do
+            v="${!n}"; [ -n "$v" ] && printf '%s' "$v" | npx --yes wrangler@4 secret put "$n" || true
+          done
+      - name: Address
+        working-directory: worker
+        run: npx --yes wrangler@4 deployments list | head -5

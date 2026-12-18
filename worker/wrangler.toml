@@ -1,0 +1,13 @@
+name = "plato-scroll-audio"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "plato-scroll-audio"
+
+# Secrets (set with `wrangler secret put NAME`, never in this file):
+#   TOKEN_SECRET     any long random string
+#   ANDROID_PACKAGE  the Play package name
+#   GOOGLE_SA_JSON   the Play service account key (whole JSON)
+#   BUNDLE_ID        the iOS bundle id (optional extra check)
