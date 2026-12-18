@@ -1,0 +1,86 @@
+{
+ "samples": [
+  {
+   "id": "C1-fable",
+   "voice": {
+    "bm_fable": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C2-lewis",
+   "voice": {
+    "bm_lewis": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C3-adam",
+   "voice": {
+    "am_adam": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C4-onyx",
+   "voice": {
+    "am_onyx": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C5-echo",
+   "voice": {
+    "am_echo": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C6-puck",
+   "voice": {
+    "am_puck": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C7-fenrir",
+   "voice": {
+    "am_fenrir": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C8-fable50-adam50",
+   "voice": {
+    "bm_fable": 0.5,
+    "am_adam": 0.5
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C9-lewis50-onyx50",
+   "voice": {
+    "bm_lewis": 0.5,
+    "am_onyx": 0.5
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  },
+  {
+   "id": "C10-michael-Alcibiades",
+   "voice": {
+    "am_michael": 1.0
+   },
+   "text": "Can you tell me, Socrates, whether virtue is acquired by teaching or by practice; or if neither by teaching nor by practice, then whether it comes to a man by nature, or in what other way? I cannot do otherwise, since our excellent Philebus has left the field.",
+   "speed": 1.0
+  }
+ ]
+}
