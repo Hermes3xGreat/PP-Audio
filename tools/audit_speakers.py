@@ -19,8 +19,10 @@ def audit(key):
             n += 1; lab += bool(sp)
             if not sp and len(txt) <= 90: short.append((ln["i"], txt))
     if meta and meta.get("monologue"): return "ok-monologue", n, lab, short
-    if meta and meta.get("lines"): return "ok-mapped", n, lab, []
+    if meta and meta.get("lines"):
+        return ("ok-mapped" if meta.get("reviewed") else "NEEDS-REVIEW"), n, lab, ([] if meta.get("reviewed") else [(0, "map generated but not yet approved by listening (set reviewed:true in speakers/%s.json)" % key)])
     if n and lab / n >= 0.9: return "ok-labelled", n, lab, short
+    if lab and len(short) <= 2: return "ok-carry", n, lab, short      # labelled speeches; unlabelled paragraphs continue the speaker
     if not short and lab == 0: return "ok-prose", n, lab, short       # no labels, no short reply lines
     return "NEEDS-REVIEW", n, lab, short
 
