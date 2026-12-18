@@ -7,8 +7,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("key"); ap.add_argument("part", default="all")
 ap.add_argument("--limit-lines", type=int, default=0); ap.add_argument("--out", default="out")
 ap.add_argument("--lines", default="", help="lo:hi - render only these lines into the cache, no assembly")
+ap.add_argument("--allow-unreviewed", action="store_true", help="skip the speaker audit (tests only)")
 ap.add_argument("--segment", type=int, default=0, help="render in child processes of N lines (bounds memory, resumable)")
 a = ap.parse_args()
+
+if not a.allow_unreviewed:                      # speaker gate: a dialogue never renders with unaccounted-for speakers
+    sys.path.insert(0, os.path.dirname(__file__))
+    import audit_speakers
+    if audit_speakers.main([a.key]):
+        sys.exit("STOP: %s has unlabelled replies and no speakers/%s.json. Map them first (see tools/audit_speakers.py)." % (a.key, a.key))
 parts = books.parts(a.key)
 want = range(len(parts)) if a.part == "all" else [int(a.part)]
 os.makedirs(a.out, exist_ok=True)

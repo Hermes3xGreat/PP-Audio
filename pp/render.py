@@ -159,6 +159,11 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
             if n not in seen:
                 seen.append(n)
     voices = assign_voices(key, seen)
+    cnt = {}
+    for _, w, _ in lines: cnt[w] = cnt.get(w, 0) + 1
+    log("cast: " + "; ".join(f"{n} x{cnt.get(n,0)} {spec_key(v)}" for n, v in voices.items()))
+    if len(allowed) > 1 and len([n for n in cnt if cnt[n]]) == 1:
+        log("WARNING: dialogue with several characters is being read in ONE voice")
     speed = CAST["speed"]
     cdir = os.path.join(cache_dir, f"{key}-{pi}"); os.makedirs(cdir, exist_ok=True)
     hi = len(lines) if hi is None else hi
