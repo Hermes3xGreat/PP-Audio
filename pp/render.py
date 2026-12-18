@@ -181,6 +181,17 @@ def render_part(eng, key, pi, part, parts_all, log=print):
     return wav, {"v": 2, "key": key, "part": pi, "title": part["title"], "dur": round(len(wav) / SR * 1000),
                  "voices": {n: spec_key(v) for n, v in voices.items()}, "misaligned_chunks": bad, "entries": entries}
 
+def pitch_shift(wav, semitones):
+    """Shift pitch without changing speed (age through pitch/timbre, never tempo)."""
+    if not semitones:
+        return wav
+    import soundfile as sf
+    sf.write("/tmp/_ps_in.wav", wav, SR)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/_ps_in.wav", "-af",
+                    f"rubberband=pitch={2 ** (semitones / 12):.5f}:formant=shifted", "/tmp/_ps_out.wav"], check=True)
+    out, _ = sf.read("/tmp/_ps_out.wav", dtype="float32")
+    return out
+
 def encode_m4a(wav, path, kbps=48):
     import soundfile as sf, tempfile
     tmp = path + ".wav"

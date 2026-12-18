@@ -13,5 +13,6 @@ def passage(key, n_chars):
 for s in cfg["samples"]:
     text = s.get("text") or passage(s["work"], s.get("chars", 560))
     a, _ = eng.say(text, s["voice"], s.get("speed", 0.92))
+    a = render.pitch_shift(a, s.get("pitch", 0))
     render.encode_m4a(a, os.path.join(out, f"{s['id']}.m4a"), 64)
     print(s["id"], round(len(a) / 24000, 1), "s", flush=True)

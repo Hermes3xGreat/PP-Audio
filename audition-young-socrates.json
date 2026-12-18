@@ -1,0 +1,63 @@
+{
+ "samples": [
+  {
+   "id": "Y1-george50-echo50",
+   "voice": {
+    "bm_george": 0.5,
+    "am_echo": 0.5
+   },
+   "pitch": 0,
+   "speed": 1.0,
+   "text": "The latter view, Parmenides, is no more rational than the previous one. In my opinion, the ideas are, as it were, patterns fixed in nature, and other things are like them, and resemblances of them \u2014 what is meant by the participation of other things in the ideas, is really assimilation to them."
+  },
+  {
+   "id": "Y2-george40-puck60",
+   "voice": {
+    "bm_george": 0.4,
+    "am_puck": 0.6
+   },
+   "pitch": 0,
+   "speed": 1.0,
+   "text": "The latter view, Parmenides, is no more rational than the previous one. In my opinion, the ideas are, as it were, patterns fixed in nature, and other things are like them, and resemblances of them \u2014 what is meant by the participation of other things in the ideas, is really assimilation to them."
+  },
+  {
+   "id": "Y3-george50-fenrir50",
+   "voice": {
+    "bm_george": 0.5,
+    "am_fenrir": 0.5
+   },
+   "pitch": 0,
+   "speed": 1.0,
+   "text": "The latter view, Parmenides, is no more rational than the previous one. In my opinion, the ideas are, as it were, patterns fixed in nature, and other things are like them, and resemblances of them \u2014 what is meant by the participation of other things in the ideas, is really assimilation to them."
+  },
+  {
+   "id": "Y4-george60-echo40-pitch+1",
+   "voice": {
+    "bm_george": 0.6,
+    "am_echo": 0.4
+   },
+   "pitch": 1,
+   "speed": 1.0,
+   "text": "The latter view, Parmenides, is no more rational than the previous one. In my opinion, the ideas are, as it were, patterns fixed in nature, and other things are like them, and resemblances of them \u2014 what is meant by the participation of other things in the ideas, is really assimilation to them."
+  },
+  {
+   "id": "Y5-george70-puck30-pitch+1.5",
+   "voice": {
+    "bm_george": 0.7,
+    "am_puck": 0.3
+   },
+   "pitch": 1.5,
+   "speed": 1.0,
+   "text": "The latter view, Parmenides, is no more rational than the previous one. In my opinion, the ideas are, as it were, patterns fixed in nature, and other things are like them, and resemblances of them \u2014 what is meant by the participation of other things in the ideas, is really assimilation to them."
+  },
+  {
+   "id": "Y6-george-only-pitch+2.5",
+   "voice": {
+    "bm_george": 1.0
+   },
+   "pitch": 2.5,
+   "speed": 1.0,
+   "text": "The latter view, Parmenides, is no more rational than the previous one. In my opinion, the ideas are, as it were, patterns fixed in nature, and other things are like them, and resemblances of them \u2014 what is meant by the participation of other things in the ideas, is really assimilation to them."
+  }
+ ]
+}
