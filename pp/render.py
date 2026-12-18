@@ -83,15 +83,22 @@ def allowed_speakers(key, parts):
     return {n for n in c if n not in speech.FALSE_LABELS and n.strip(".") == n}
 
 def assign_voices(key, speakers_in_order):
-    fixed = CAST["fixed"]; pool = list(CAST["pool"]); used = {spec_key(v) for n, v in fixed.items() if n in speakers_in_order}
-    voices, k = {}, 0
+    fixed = CAST["fixed"]; old = list(CAST["pool"]); young_pool = list(CAST["pool_young"])
+    young = set(CAST["young"].get(key, CAST["young"]["_default"]))
+    used = {spec_key(v) for n, v in fixed.items() if n in speakers_in_order}
+    voices, ki = {}, 0
+    def take(pool):
+        for spec in pool:
+            if spec_key(spec) not in used:
+                return spec
+        return None
     for n in speakers_in_order:
         if n in fixed:
             voices[n] = fixed[n]; continue
-        for _ in range(len(pool) + 1):
-            spec = pool[k % len(pool)]; k += 1
-            if spec_key(spec) not in used:
-                break
+        spec = take(young_pool) if n in young else None
+        spec = spec or take(old) or take(young_pool)
+        if spec is None:                     # more speakers than voices: reuse the least recently used
+            spec = (old + young_pool)[ki % (len(old) + len(young_pool))]; ki += 1
         used.add(spec_key(spec)); voices[n] = spec
     return voices
 

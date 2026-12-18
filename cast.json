@@ -1,24 +1,93 @@
 {
-  "_note": "Provisional cast. Voice spec = {voice_name: weight}. Chosen after the numbered auditions; change here, then re-render.",
-  "speed": 1.0,
-  "fixed": {
-    "Socrates":   {"bm_george": 1.0},
-    "Athenian":   {"bm_george": 1.0},
-    "Alcibiades": {"am_michael": 1.0}
+ "_note": "Provisional cast. Young characters take Echo/Puck/Fenrir (user's choice, 2026-12-17); the older pool is still unconfirmed. Voice spec = {voice_name: weight}.",
+ "speed": 1.0,
+ "fixed": {
+  "Socrates": {
+   "bm_george": 1.0
   },
-  "reader_default": "Socrates",
-  "readers": {
-    "phae-b": "Phaedo", "symp-b": "Apollodorus", "parm-b": "Cephalus"
+  "Athenian": {
+   "bm_george": 1.0
   },
-  "pool": [
-    {"bm_fable": 1.0},
-    {"bm_lewis": 1.0},
-    {"am_adam": 1.0},
-    {"bm_daniel": 0.5, "am_onyx": 0.5},
-    {"am_echo": 1.0},
-    {"am_puck": 1.0},
-    {"am_fenrir": 1.0}
+  "Alcibiades": {
+   "am_michael": 1.0
+  }
+ },
+ "reader_default": "Socrates",
+ "readers": {
+  "phae-b": "Phaedo",
+  "symp-b": "Apollodorus",
+  "parm-b": "Cephalus"
+ },
+ "pool": [
+  {
+   "bm_fable": 1.0
+  },
+  {
+   "bm_lewis": 1.0
+  },
+  {
+   "am_adam": 1.0
+  },
+  {
+   "am_onyx": 1.0
+  },
+  {
+   "bm_fable": 0.5,
+   "am_adam": 0.5
+  },
+  {
+   "bm_lewis": 0.5,
+   "am_onyx": 0.5
+  }
+ ],
+ "forbidden_for_others": [
+  "bm_george",
+  "am_santa",
+  "bm_daniel",
+  "am_liam",
+  "am_eric"
+ ],
+ "gap_ms": {
+  "speaker_change": 480,
+  "same_speaker": 320,
+  "paragraph": 650,
+  "chunk": 90
+ },
+ "pool_young": [
+  {
+   "am_echo": 1.0
+  },
+  {
+   "am_puck": 1.0
+  },
+  {
+   "am_fenrir": 1.0
+  }
+ ],
+ "young": {
+  "_default": [
+   "Theaetetus",
+   "Young Socrates",
+   "Phaedrus",
+   "Meno",
+   "Protarchus",
+   "Charmides",
+   "Lysis",
+   "Menexenus",
+   "Hippothales",
+   "Ctesippus",
+   "Boy",
+   "Son",
+   "Glaucon",
+   "Adeimantus",
+   "Polus",
+   "Hippocrates"
   ],
-  "forbidden_for_others": ["bm_george", "am_santa", "bm_daniel", "am_liam", "am_eric"],
-  "gap_ms": {"speaker_change": 480, "same_speaker": 320, "paragraph": 650, "chunk": 90}
+  "euthy-b": [
+   "Cleinias",
+   "Ctesippus",
+   "Dionysodorus"
+  ],
+  "laws-b": []
+ }
 }
