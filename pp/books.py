@@ -11,6 +11,9 @@ JOWETT = ["euth-b","apol-b","crito-b","hippmaj-b","hippmin-b","alc1-b","alc2-b",
 
 def fetch(key):
     os.makedirs(CACHE, exist_ok=True)
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "books", key + ".js")
+    if os.path.exists(here) and os.path.getsize(here) > 1000:
+        return open(here, encoding="utf8").read()   # the committed copy wins; the site is only a fallback
     fn = os.path.join(CACHE, key + ".js")
     if not os.path.exists(fn) or os.path.getsize(fn) < 1000:
         req = urllib.request.Request(f"{SITE}/books/{key}.js", headers={"User-Agent": "pp-audio/1"})
