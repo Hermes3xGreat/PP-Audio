@@ -19,6 +19,10 @@ jobs:
           import os, sys
           sys.path.insert(0, ".")
           from pp import r2
+          import re
+          for n in ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"):
+              v = os.environ[n]
+              print(n, "length", len(v), "hex-only", bool(re.fullmatch(r"[0-9a-f]+", v)), "has-whitespace", v != v.strip() or " " in v or "\n" in v)
           c = r2.client(); b = os.environ["R2_BUCKET"]
           c.put_object(Bucket=b, Key="_check.txt", Body=b"ok")
           assert c.get_object(Bucket=b, Key="_check.txt")["Body"].read() == b"ok"
