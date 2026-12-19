@@ -14,8 +14,18 @@ def fetch(key):
     fn = os.path.join(CACHE, key + ".js")
     if not os.path.exists(fn) or os.path.getsize(fn) < 1000:
         req = urllib.request.Request(f"{SITE}/books/{key}.js", headers={"User-Agent": "pp-audio/1"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            open(fn, "wb").write(r.read())
+        import time
+        for attempt in range(8):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = r.read()
+                break
+            except Exception as e:
+                if attempt == 7:
+                    raise
+                print(f"fetch {key} failed ({e}); retrying", flush=True)
+                time.sleep(5 * (attempt + 1))
+        open(fn, "wb").write(data)
     return open(fn, encoding="utf8").read()
 
 def parse(js):
