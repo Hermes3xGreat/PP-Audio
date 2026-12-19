@@ -47,3 +47,6 @@ for pi in want:
         for f in (m4a, js):
             r2.upload(f, f"audio/jowett/{os.path.basename(f)}")
         print("uploaded", stem, flush=True)
+    elif os.environ.get("GITHUB_ACTIONS"):
+        missing = [k for k in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET") if not os.environ.get(k)]
+        raise SystemExit("NOT UPLOADED: these repository secrets are empty or missing: " + ", ".join(missing))
