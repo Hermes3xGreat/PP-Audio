@@ -1,0 +1,27 @@
+name: Check R2 access
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install boto3
+      - name: Write, read and delete a tiny test file
+        env:
+          R2_ACCOUNT_ID: f7a237584e76d85f2a88d2a06a0f6ae6
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_ID }}
+          R2_BUCKET: plato-scroll-audio
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, ".")
+          from pp import r2
+          c = r2.client(); b = os.environ["R2_BUCKET"]
+          c.put_object(Bucket=b, Key="_check.txt", Body=b"ok")
+          assert c.get_object(Bucket=b, Key="_check.txt")["Body"].read() == b"ok"
+          c.delete_object(Bucket=b, Key="_check.txt")
+          print("R2 WRITE/READ/DELETE OK")
+          PY

@@ -47,10 +47,10 @@ jobs:
           pip install -r requirements.txt
       - name: Stop early if the R2 secrets are empty
         env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCOUNT_ID: f7a237584e76d85f2a88d2a06a0f6ae6
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_ID }}
+          R2_BUCKET: plato-scroll-audio
         run: |
           for n in R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
             if [ -z "${!n}" ]; then echo "::error::repository secret $n is empty or missing"; bad=1; fi
@@ -58,10 +58,10 @@ jobs:
           [ -z "$bad" ]
       - name: Render ${{ matrix.key }} part ${{ matrix.part }}
         env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCOUNT_ID: f7a237584e76d85f2a88d2a06a0f6ae6
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_ID }}
+          R2_BUCKET: plato-scroll-audio
         run: python tools/render_part.py ${{ matrix.key }} ${{ matrix.part }} --segment 8
       - name: Keep rendered lines (only when the job failed)
         if: failure()
@@ -80,8 +80,8 @@ jobs:
       - run: pip install boto3
       - name: Rebuild catalog.json from what is in the bucket
         env:
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCOUNT_ID: f7a237584e76d85f2a88d2a06a0f6ae6
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY_ID }}
+          R2_BUCKET: plato-scroll-audio
         run: python tools/make_catalog.py --r2

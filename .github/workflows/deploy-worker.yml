@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: f7a237584e76d85f2a88d2a06a0f6ae6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
