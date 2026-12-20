@@ -163,6 +163,8 @@ def align(tokens, idxs, kt, seg_start, seg_dur):
     total = sum(lens)
     ks = [(speech.letters(t), a, b) for t, a, b in kt]
     kl = sum(len(x[0]) for x in ks)
+    if total == 0:                           # punctuation only (a lone dash): nothing to time
+        return {}, True
     res, ok = {}, kl == total and total > 0
     bounds, acc = [], 0
     for L, a, b in ks:
