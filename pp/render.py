@@ -1,3 +1,4 @@
+import os
 """Render one part of one work: speaker voices, Kokoro synthesis, per-printed-word timing."""
 import json, os, re, subprocess, collections
 import numpy as np
@@ -153,7 +154,8 @@ def _fuzzy_map(P, K):
             i = j
         else:
             i += 1
-    return out, sm.ratio()
+    hit = [x is not None for x in m]
+    return out, sm.ratio(), hit
 
 def align(tokens, idxs, kt, seg_start, seg_dur):
     """Printed-token start times (s, absolute) for the spoken tokens idxs of one chunk.
@@ -181,11 +183,16 @@ def align(tokens, idxs, kt, seg_start, seg_dur):
     if kl > 0 and total > 0:
         P = "".join("".join(speech.letters(tokens[i]["s"])) for i in idxs).lower()
         K = "".join("".join(L) for L, a, b in ks).lower()
-        mp, ratio = _fuzzy_map(P, K)
-        if ratio >= 0.85:
+        mp, ratio, hit = _fuzzy_map(P, K)
+        cover = sum(hit) / max(len(K), 1)       # share of Kokoro's letters found in the printed text
+        if ratio >= 0.85 or cover >= 0.9:
+            lasthit = max((i for i, h in enumerate(hit) if h), default=-1)
             pos, j, prev = 0, 0, seg_start
             for i, L in zip(idxs, lens):
                 if L == 0:
+                    continue
+                if pos > lasthit:                # trailing words Kokoro gave no timestamp for
+                    t = max(seg_start + bounds[-1][3], prev); res[i] = t; prev = t; pos += L
                     continue
                 kp = mp[min(pos, len(mp) - 1)]
                 while j > 0 and bounds[j][0] > kp:
@@ -195,6 +202,10 @@ def align(tokens, idxs, kt, seg_start, seg_dur):
                 t = max(seg_start + bounds[j][2], prev)
                 res[i] = t; prev = t; pos += L
             return res, True
+    if os.environ.get("PP_ALIGN_LOG"):
+        with open(os.environ["PP_ALIGN_LOG"], "a") as f:
+            f.write(json.dumps({"text": " ".join(tokens[i]["s"] for i in idxs),
+                                "kok": [t for t, _, _ in kt]}) + "\n")
     pos = 0                                  # last resort: spread by letter count
     for i, L in zip(idxs, lens):
         res[i] = seg_start + (pos / max(total, 1)) * seg_dur; pos += L
