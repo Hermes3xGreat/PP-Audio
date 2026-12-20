@@ -85,7 +85,10 @@ def allowed_speakers(key, parts):
 
 def speaker_map(key):
     fn = os.path.join(os.path.dirname(__file__), "..", "speakers", key + ".json")
-    return {int(k): v for k, v in json.load(open(fn))["lines"].items()} if os.path.exists(fn) else None
+    if not os.path.exists(fn):
+        return None
+    d = json.load(open(fn))
+    return {int(k): v for k, v in d["lines"].items()} if d.get("lines") else None   # {"monologue": true} maps have no lines
 
 def line_speaker(key, ln, allowed, reader, smap):
     """-> (speaker, tokens). A speakers/<key>.json file (unlabelled dialogues) overrides label parsing."""
