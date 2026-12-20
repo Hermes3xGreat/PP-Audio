@@ -90,7 +90,7 @@ def speaker_map(key):
 def line_speaker(key, ln, allowed, reader, smap):
     """-> (speaker, tokens). A speakers/<key>.json file (unlabelled dialogues) overrides label parsing."""
     if smap is not None:
-        _, toks = speech.analyse(ln["html"], set())
+        _, toks = speech.analyse(ln["html"], None)      # a printed label is never read aloud
         return smap.get(ln["i"], reader), toks
     sp, toks = speech.analyse(ln["html"], allowed)
     return sp or reader, toks
@@ -101,7 +101,7 @@ def assign_lines(key, lines, allowed, reader, smap):
     out, cur = [], None
     for ln in lines:
         if smap is not None:
-            _, toks = speech.analyse(ln["html"], set()); who = smap.get(ln["i"], reader)
+            _, toks = speech.analyse(ln["html"], None); who = smap.get(ln["i"], reader)
         else:
             sp, toks = speech.analyse(ln["html"], allowed)
             if sp: cur = sp

@@ -21,7 +21,7 @@ def split_label(html, allowed):
     if not m:
         return None
     name = m.group(1).strip().rstrip(":").strip()
-    return name if name in allowed else None
+    return name if (allowed is None or name in allowed) else None
 
 def plain(html):
     t = re.sub(r"<br\s*/?>", " ", html)
@@ -65,6 +65,9 @@ def analyse(html, allowed):
     speaker = split_label(html, allowed)
     text = plain(html)
     label_len = 0
+    if speaker is None and allowed is None:      # plain-text labels ("Socrates. ...") in a mapped work are silent too
+        pm = re.match(r"\s*(Socrates|Clitophon)\.\s", text)
+        if pm: label_len = len(pm.group(0)) - 1
     if speaker is not None:
         lm = re.match(r"\s*" + re.escape(speaker) + r"\s*:", text)
         label_len = len(lm.group(0)) if lm else 0

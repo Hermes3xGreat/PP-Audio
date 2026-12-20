@@ -13,6 +13,7 @@ CFG = {   # narrator = who says "I said"; principal = the usual partner in alter
  "prot-b":  dict(narrator="Socrates", principal="Socrates", persons=["Protagoras","Hippocrates","Prodicus","Hippias","Alcibiades","Callias","Critias"], other="Hippocrates"),
  "phae-b":  dict(pron="alt", narrator="Phaedo",   principal="Socrates", persons=["Cebes","Simmias","Crito","Apollodorus","Phaedo","Echecrates"], other="Cebes"),
  "symp-b":  dict(pron="alt", stick=True, narrator="Apollodorus", principal="Socrates", persons=["Phaedrus","Pausanias","Eryximachus","Aristophanes","Agathon","Alcibiades","Aristodemus","Diotima","Glaucon"], other="Agathon"),
+ "rivals":  dict(narrator="Socrates", principal="Socrates", persons=["Scholar","Athlete"], other="Scholar"),
  "rep-b":   dict(narrator="Socrates", principal="Socrates", persons=["Glaucon","Adeimantus","Polemarchus","Cephalus","Thrasymachus","Cleitophon","Niceratus"], other="Glaucon"),
 }
 VERBS = r"(?:said|replied|answered|rejoined|asked|cried|exclaimed|added|continued|remarked|interposed|returned|observed|retorted|inquired|interrupted|assented|agreed|responded|rejoined|laughed|began|proceeded|insisted|whispered|shouted)"

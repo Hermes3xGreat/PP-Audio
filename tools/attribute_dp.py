@@ -114,6 +114,7 @@ if __name__ == "__main__":
     if os.path.exists(_fx):
         for _k, _v in json.load(open(_fx)).get(key, {}).items():
             if int(_k) in new: new[int(_k)] = _v
+    cfg = A.CFG[key]
     for _i in ids:                       # reported replies ("He assented.") are the narrator's own narration
         if REPORTED.match(speech.plain(byi[_i]["html"]).strip()): new[_i] = cfg["narrator"]
     for _k, _v in json.load(open(_fx)).get(key, {}).items() if os.path.exists(_fx) else []:

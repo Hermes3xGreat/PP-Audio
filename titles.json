@@ -1,134 +1,174 @@
 {
-"euth-b": [
-"Euthyphro",
-"Plato"
-],
-"apol-b": [
-"Apology",
-"Plato"
-],
-"crito-b": [
-"Crito",
-"Plato"
-],
-"hippmaj-b": [
-"Hippias Major",
-"Plato"
-],
-"hippmin-b": [
-"Hippias Minor",
-"Plato"
-],
-"alc1-b": [
-"Alcibiades I",
-"Plato"
-],
-"chrm-b": [
-"Charmides",
-"Plato"
-],
-"lach-b": [
-"Laches",
-"Plato"
-],
-"lysis-b": [
-"Lysis",
-"Plato"
-],
-"ion-b": [
-"Ion",
-"Plato"
-],
-"phae-b": [
-"Phaedo",
-"Plato"
-],
-"crat-b": [
-"Cratylus",
-"Plato"
-],
-"euthy-b": [
-"Euthydemus",
-"Plato"
-],
-"prot-b": [
-"Protagoras",
-"Plato"
-],
-"gorg-b": [
-"Gorgias",
-"Plato"
-],
-"meno-b": [
-"Meno",
-"Plato"
-],
-"menex-b": [
-"Menexenus",
-"Plato"
-],
-"symp-b": [
-"Symposium",
-"Plato"
-],
-"rep-b": [
-"Republic",
-"Plato"
-],
-"phdr-b": [
-"Phaedrus",
-"Plato"
-],
-"parm-b": [
-"Parmenides",
-"Plato"
-],
-"tht-b": [
-"Theaetetus",
-"Plato"
-],
-"clit-b": [
-"Clitophon",
-"Plato"
-],
-"tim-b": [
-"Timaeus",
-"Plato"
-],
-"crit-b": [
-"Critias",
-"Plato"
-],
-"soph-b": [
-"Sophist",
-"Plato"
-],
-"stm-b": [
-"Statesman",
-"Plato"
-],
-"phil-b": [
-"Philebus",
-"Plato"
-],
-"laws-b": [
-"Laws",
-"Plato"
-],
-"alc2-b": [
-"Alcibiades II",
-"Plato"
-],
-"minos-b": [
-"Minos",
-"Plato"
-],
-"epin-b": [
-"Epinomis",
-"Plato"
-],
-"epist-b": [
-"Epistles",
-"Plato"
-]
+ "euth-b": [
+  "Euthyphro",
+  "Plato"
+ ],
+ "apol-b": [
+  "Apology",
+  "Plato"
+ ],
+ "crito-b": [
+  "Crito",
+  "Plato"
+ ],
+ "hippmaj-b": [
+  "Hippias Major",
+  "Plato"
+ ],
+ "hippmin-b": [
+  "Hippias Minor",
+  "Plato"
+ ],
+ "alc1-b": [
+  "Alcibiades I",
+  "Plato"
+ ],
+ "chrm-b": [
+  "Charmides",
+  "Plato"
+ ],
+ "lach-b": [
+  "Laches",
+  "Plato"
+ ],
+ "lysis-b": [
+  "Lysis",
+  "Plato"
+ ],
+ "ion-b": [
+  "Ion",
+  "Plato"
+ ],
+ "phae-b": [
+  "Phaedo",
+  "Plato"
+ ],
+ "crat-b": [
+  "Cratylus",
+  "Plato"
+ ],
+ "euthy-b": [
+  "Euthydemus",
+  "Plato"
+ ],
+ "prot-b": [
+  "Protagoras",
+  "Plato"
+ ],
+ "gorg-b": [
+  "Gorgias",
+  "Plato"
+ ],
+ "meno-b": [
+  "Meno",
+  "Plato"
+ ],
+ "menex-b": [
+  "Menexenus",
+  "Plato"
+ ],
+ "symp-b": [
+  "Symposium",
+  "Plato"
+ ],
+ "rep-b": [
+  "Republic",
+  "Plato"
+ ],
+ "phdr-b": [
+  "Phaedrus",
+  "Plato"
+ ],
+ "parm-b": [
+  "Parmenides",
+  "Plato"
+ ],
+ "tht-b": [
+  "Theaetetus",
+  "Plato"
+ ],
+ "clit-b": [
+  "Clitophon",
+  "Plato"
+ ],
+ "tim-b": [
+  "Timaeus",
+  "Plato"
+ ],
+ "crit-b": [
+  "Critias",
+  "Plato"
+ ],
+ "soph-b": [
+  "Sophist",
+  "Plato"
+ ],
+ "stm-b": [
+  "Statesman",
+  "Plato"
+ ],
+ "phil-b": [
+  "Philebus",
+  "Plato"
+ ],
+ "laws-b": [
+  "Laws",
+  "Plato"
+ ],
+ "alc2-b": [
+  "Alcibiades II",
+  "Plato"
+ ],
+ "minos-b": [
+  "Minos",
+  "Plato"
+ ],
+ "epin-b": [
+  "Epinomis",
+  "Plato"
+ ],
+ "epist-b": [
+  "Epistles",
+  "Plato"
+ ],
+ "hipparch": [
+  "Hipparchus",
+  "Plato"
+ ],
+ "rivals": [
+  "The Rival Lovers",
+  "Plato"
+ ],
+ "theages": [
+  "Theages",
+  "Plato"
+ ],
+ "eryx": [
+  "Eryxias",
+  "Plato"
+ ],
+ "axioch": [
+  "Axiochus",
+  "Plato"
+ ],
+ "demod": [
+  "Demodocus",
+  "Plato"
+ ],
+ "sisyph": [
+  "Sisyphus",
+  "Plato"
+ ],
+ "onjust": [
+  "On Justice",
+  "Plato"
+ ],
+ "onvirt": [
+  "On Virtue",
+  "Plato"
+ ],
+ "defns": [
+  "Definitions",
+  "Plato"
+ ]
 }

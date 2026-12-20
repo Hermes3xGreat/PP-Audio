@@ -16,7 +16,19 @@
  "readers": {
   "phae-b": "Phaedo",
   "symp-b": "Apollodorus",
-  "parm-b": "Cephalus"
+  "parm-b": "Cephalus",
+  "demod": "Socrates",
+  "onjust": "Reader",
+  "onvirt": "Reader",
+  "defns": "Reader",
+  "epist-b": "Plato",
+  "axioch": "Socrates",
+  "sisyph": "Socrates",
+  "eryx": "Socrates",
+  "hipparch": "Socrates",
+  "theages": "Socrates",
+  "clit-b": "Socrates",
+  "minos-b": "Socrates"
  },
  "pool": [
   {
@@ -95,7 +107,18 @@
   ],
   "apol-b": [
    "Meletus"
-  ]
+  ],
+  "theages": [
+   "Theages"
+  ],
+  "axioch": [
+   "Cleinias"
+  ],
+  "rivals": [
+   "Scholar",
+   "Athlete"
+  ],
+  "epin-b": []
  },
  "by_work": {
   "parm-b": {
