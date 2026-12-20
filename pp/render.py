@@ -128,17 +128,46 @@ def assign_voices(key, speakers_in_order):
         used.add(spec_key(spec)); voices[n] = spec
     return voices
 
+def _fuzzy_map(P, K):
+    """Map each index of letter string P to an index of K using the matching letter runs
+    (difflib), interpolating across the gaps. Returns (map, ratio)."""
+    import difflib
+    sm = difflib.SequenceMatcher(None, P, K, autojunk=False)
+    m = [None] * len(P)
+    for a, b, n in sm.get_matching_blocks():
+        for t in range(n):
+            m[a + t] = b + t
+    last, nxt = 0, None
+    out = list(m)
+    i = 0
+    while i < len(P):
+        if out[i] is None:
+            j = i
+            while j < len(P) and out[j] is None:
+                j += 1
+            lo = out[i - 1] + 1 if i > 0 else 0
+            hi = out[j] if j < len(P) else len(K) - 1
+            span = j - i
+            for t in range(i, j):
+                out[t] = min(max(lo + int((hi - lo) * (t - i) / max(span, 1)), 0), len(K) - 1)
+            i = j
+        else:
+            i += 1
+    return out, sm.ratio()
+
 def align(tokens, idxs, kt, seg_start, seg_dur):
-    """Printed-token start times (s, absolute) for the spoken tokens idxs of one chunk."""
+    """Printed-token start times (s, absolute) for the spoken tokens idxs of one chunk.
+    Exact when the letter counts agree; otherwise matched by letter sequence (difflib),
+    so one odd word does not smear the timing of the whole chunk."""
     lens = [len(speech.letters(tokens[i]["s"])) for i in idxs]
     total = sum(lens)
     ks = [(speech.letters(t), a, b) for t, a, b in kt]
     kl = sum(len(x[0]) for x in ks)
     res, ok = {}, kl == total and total > 0
+    bounds, acc = [], 0
+    for L, a, b in ks:
+        bounds.append((acc, acc + len(L), a, b)); acc += len(L)
     if ok:
-        bounds, acc = [], 0
-        for L, a, b in ks:
-            bounds.append((acc, acc + len(L), a, b)); acc += len(L)
         pos, j = 0, 0
         for i, L in zip(idxs, lens):
             if L == 0:
@@ -146,11 +175,28 @@ def align(tokens, idxs, kt, seg_start, seg_dur):
             while j < len(bounds) - 1 and bounds[j][1] <= pos:
                 j += 1
             res[i] = seg_start + bounds[j][2]; pos += L
-    else:                                    # fallback: spread by letter count
-        pos = 0
-        for i, L in zip(idxs, lens):
-            res[i] = seg_start + (pos / max(total, 1)) * seg_dur; pos += L
-    return res, ok
+        return res, ok
+    if kl > 0 and total > 0:
+        P = "".join("".join(speech.letters(tokens[i]["s"])) for i in idxs).lower()
+        K = "".join("".join(L) for L, a, b in ks).lower()
+        mp, ratio = _fuzzy_map(P, K)
+        if ratio >= 0.85:
+            pos, j, prev = 0, 0, seg_start
+            for i, L in zip(idxs, lens):
+                if L == 0:
+                    continue
+                kp = mp[min(pos, len(mp) - 1)]
+                while j > 0 and bounds[j][0] > kp:
+                    j -= 1
+                while j < len(bounds) - 1 and bounds[j][1] <= kp:
+                    j += 1
+                t = max(seg_start + bounds[j][2], prev)
+                res[i] = t; prev = t; pos += L
+            return res, True
+    pos = 0                                  # last resort: spread by letter count
+    for i, L in zip(idxs, lens):
+        res[i] = seg_start + (pos / max(total, 1)) * seg_dur; pos += L
+    return res, False
 
 def _sig(text, spec, speed, ctx):
     import hashlib
