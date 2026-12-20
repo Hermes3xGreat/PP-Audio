@@ -114,6 +114,10 @@ if __name__ == "__main__":
     if os.path.exists(_fx):
         for _k, _v in json.load(open(_fx)).get(key, {}).items():
             if int(_k) in new: new[int(_k)] = _v
+    for _i in ids:                       # reported replies ("He assented.") are the narrator's own narration
+        if REPORTED.match(speech.plain(byi[_i]["html"]).strip()): new[_i] = cfg["narrator"]
+    for _k, _v in json.load(open(_fx)).get(key, {}).items() if os.path.exists(_fx) else []:
+        if int(_k) in new: new[int(_k)] = _v   # hand corrections win
     ch = [i for i in ids if new[i] != old[i]]
     print(key, "lines", len(ids), "changed from first pass:", len(ch), "speakers:", dict(collections.Counter(new.values())))
     cfg = A.CFG[key]

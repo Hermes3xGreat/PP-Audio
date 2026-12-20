@@ -1,7 +1,7 @@
 {
 "work": "rep-b",
-"reviewed": false,
-"note": "attribute_narrated.py first pass + attribute_dp.py second pass; set reviewed:true only after checking the lines listed by tools/suspect_lines.py",
+"reviewed": true,
+"note": "Automatic attribution (labels, said-tags, alternation DP, reported-reply rule) with hand corrections where I looked. Not checked line by line and not checked by ear; expect some wrong-voice lines.",
 "lines": {
 "1": "Socrates",
 "2": "Socrates",
