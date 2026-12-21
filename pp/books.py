@@ -67,7 +67,10 @@ def parts(key):
         if cur is None:
             cur = {"title": "", "lines": []}
             out.append(cur)
-        cur["lines"].append({"i": n, "st": p.get("st", ""), "html": p["t"]})
+        h = p["t"]
+        if p.get("sp") == "SEC":      # section heading "II. The Cosmogony": the numeral is printed but not read
+            h = re.sub(r"^\s*([IVXLC]+\.)", r'<span class="sec-num">\1</span>', h)
+        cur["lines"].append({"i": n, "st": p.get("st", ""), "html": h})
     out = [p for p in out if p["lines"]]
     # a part with no words (only a figure) joins the next part
     def words(p): return sum(len(re.sub(r"<[^>]+>", " ", l["html"]).split()) for l in p["lines"])

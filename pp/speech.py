@@ -71,7 +71,12 @@ def analyse(html, allowed):
     if speaker is not None:
         lm = re.match(r"\s*" + re.escape(speaker) + r"\s*:", text)
         label_len = len(lm.group(0)) if lm else 0
+    sm = re.match(r'\s*<span class="sec-num">([^<]*)</span>', html)
+    if sm:                                          # section numeral of a heading ("II.") is silent
+        label_len = max(label_len, len(sm.group(1)) + (len(text) - len(text.lstrip())))
     mask = _silent_mask(text, label_len)
+    if re.match(r"\s*<em>", html) and re.search(r"</em>\s*$", html) and len(text) > 200 and html.count("<em>") == 1:
+        mask = [True] * len(text)                  # an editor's italic introduction to the work is not read
     toks = []
     for m in re.finditer(r"\S+", text):
         kept = "".join(c for c, s in zip(text[m.start():m.end()], mask[m.start():m.end()]) if not s)
