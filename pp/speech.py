@@ -14,7 +14,7 @@ NOTE_RE = re.compile(
     r"A fragment|See\b|Sc\.|Lit\.|Literally|Works and Days|Probably\b|Perhaps\b|Read\b|\d+$)", re.I)
 CAP_OR = re.compile(r"^Or\b")           # capital "Or," opens an editor's alternative; lowercase "or" is Plato's
 ABBR = {"etc.": "et cetera", "viz.": "namely", "i.e.": "that is", "e.g.": "for example", "cp.": "compare",
-        "Dr.": "Doctor", "St.": "Saint", "Mr.": "Mister"}
+        "Dr.": "Doctor", "mss.": "manuscripts", "St.": "Saint", "Mr.": "Mister"}
 
 def split_label(html, allowed):
     m = LABEL_RE.match(html)
@@ -46,7 +46,7 @@ def _silent_mask(text, label_len):
     return mask
 
 def _speak(part):
-    part = part.replace("*", "").replace("†", "").replace("‡", "")
+    part = part.replace("Ο", "O").replace("*", "").replace("†", "").replace("‡", "")
     low = part.lower()
     for k, v in ABBR.items():
         if low == k or low.rstrip(",;:)") == k:

@@ -170,5 +170,29 @@
  "defns": [
   "Definitions",
   "Plato"
+ ],
+ "julian-orations": [
+  "Orations",
+  "Julian"
+ ],
+ "julian-caesars": [
+  "The Caesars",
+  "Julian"
+ ],
+ "julian-misopogon": [
+  "Misopogon",
+  "Julian"
+ ],
+ "julian-galilaeans": [
+  "Against the Galilaeans",
+  "Julian"
+ ],
+ "julian-letters": [
+  "Letters",
+  "Julian"
+ ],
+ "julian-essays": [
+  "Essays and Fragments",
+  "Julian"
  ]
 }
