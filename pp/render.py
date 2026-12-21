@@ -221,6 +221,9 @@ def _sig(text, spec, speed, ctx):
 def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/render", assemble=True, log=print):
     """Render lines lo..hi of a part into the per-line cache (resumable), then (assemble=True) join them.
     Each cached line = int16 audio + printed-word start times relative to the line start."""
+    if key in CAST.get("greek_works", []):          # Greek text read in Modern Greek pronunciation
+        from . import greek
+        return greek.render_greek_part(eng, key, pi, part, parts_all, lo, hi, cache_dir, assemble, log)
     allowed = allowed_speakers(key, parts_all)
     reader = CAST["readers"].get(key, CAST["reader_default"])
     smap = speaker_map(key)
