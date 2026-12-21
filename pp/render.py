@@ -224,6 +224,9 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
     if key in CAST.get("greek_works", []):          # Greek text read in Modern Greek pronunciation
         from . import greek
         return greek.render_greek_part(eng, key, pi, part, parts_all, lo, hi, cache_dir, assemble, log)
+    if key in CAST.get("latin_works", []):          # Latin text read in Classical pronunciation
+        from . import greek
+        return greek.render_greek_part(eng, key, pi, part, parts_all, lo, hi, cache_dir, assemble, log, lang="la")
     allowed = allowed_speakers(key, parts_all)
     reader = CAST["readers"].get(key, CAST["reader_default"])
     smap = speaker_map(key)

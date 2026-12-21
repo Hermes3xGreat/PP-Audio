@@ -147,56 +147,72 @@ def say_phonemes(eng, ph, spec, speed):
         starts, ends = starts * k, ends * k
     return audio, starts, ends
 
-def render_entry(eng, tokens_by_verse, spec, speed, gap_chunk):
+def _greek_verse(v):
+    return [clean(token_phonemes(t)) for t in v]
+
+def _split_long(v, phf, limit):
+    """split a token list into pieces whose phoneme string stays under limit, preferring punctuation breaks"""
+    phs = phf(v); pieces, cur, ln = [], [], 0
+    for tok, ph in zip(v, phs):
+        cur.append((tok, ph)); ln += len(ph) + 1
+        if ln > limit * 0.6 and tok.rstrip()[-1:] in ",;:.?!—" or ln > limit:
+            pieces.append(cur); cur, ln = [], 0
+    if cur: pieces.append(cur)
+    return pieces
+
+def render_entry(eng, tokens_by_verse, spec, speed, gap_chunk, verse_fn=None, limit=330, max_pieces=2):
     """tokens_by_verse -> (audio, [start_s per printed token])"""
+    verse_fn = verse_fn or _greek_verse
     flat = [t for v in tokens_by_verse for t in v]
     starts = [None] * len(flat)
-    # two verses per breath group
-    groups, cur, n = [], [], 0
+    base, units = 0, []
     for v in tokens_by_verse:
-        if not v:
+        if not v: continue
+        phs = verse_fn(v)
+        if len(" ".join(phs)) > limit:
+            for pc in _split_long(v, lambda _: phs, limit):
+                units.append([(base + k, ph) for k, (_, ph) in enumerate(pc)]); 
+                base += len(pc)
             continue
-        cur.append(v)
-        if len(cur) == 2:
-            groups.append(cur); cur = []
+        units.append([(base + k, ph) for k, ph in enumerate(phs)]); base += len(v)
+    groups, cur, ln = [], [], 0
+    for u in units:
+        l = len(" ".join(ph for _, ph in u if ph))
+        if cur and (len(cur) >= max_pieces or ln + l > limit):
+            groups.append(cur); cur, ln = [], 0
+        cur.append(u); ln += l + 1
     if cur: groups.append(cur)
-    audio, t, base = [], 0.0, 0
+    audio, t = [], 0.0
     for gi, g in enumerate(groups):
-        ph_words, idx = [], []
-        for v in g:
-            for tok in v:
-                ph = clean(token_phonemes(tok))
-                ph_words.append(ph)
-                idx.append(base); base += 1
-        # a group is one string; positions of each word in it
-        s, pos = "", []
-        for ph in ph_words:
-            if not ph:
-                pos.append(None); continue
-            if s: s += " "
-            pos.append((len(s), len(s) + len(ph))); s += ph
+        s, pos, idx = "", [], []
+        for u in g:
+            for wi, ph in u:
+                idx.append(wi)
+                if not ph: pos.append(None); continue
+                if s: s += " "
+                pos.append((len(s), len(s) + len(ph))); s += ph
         s = s.rstrip(" ")
+        if not s: continue
         a, st, en = say_phonemes(eng, s, spec, speed)
         for wi, p in zip(idx, pos):
-            if p is not None:
-                starts[wi] = t + float(st[p[0]])
+            if p is not None: starts[wi] = t + float(st[p[0]])
         audio.append(a); t += len(a) / SR
         if gi < len(groups) - 1:
             z = np.zeros(int(SR * gap_chunk / 1000), np.float32); audio.append(z); t += len(z) / SR
     nxt = t
-    for i in range(len(starts) - 1, -1, -1):          # silent tokens take the next spoken start
+    for i in range(len(starts) - 1, -1, -1):
         if starts[i] is None: starts[i] = nxt
         else: nxt = starts[i]
     return (np.concatenate(audio) if audio else np.zeros(0, np.float32)), starts
 
-def render_greek_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/render", assemble=True, log=print):
+def render_greek_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/render", assemble=True, log=print, lang="el"):
     from . import render as R
     wk = R.CAST.get("by_work", {}).get(key, {})
     speed = wk.get("speed", R.CAST["speed"])
     GAP = {**R.CAST["gap_ms"], **wk.get("gap_ms", {})}
     reader = R.CAST["readers"].get(key, R.CAST["reader_default"])
     spec = R.assign_voices(key, [reader])[reader]
-    log(f"cast: {reader} {R.spec_key(spec)} (Greek, Modern pronunciation, speed {speed})")
+    log(f"cast: {reader} {R.spec_key(spec)} ({lang}, speed {speed})")
     lines = part["lines"]
     hi = len(lines) if hi is None else hi
     cdir = os.path.join(cache_dir, f"{key}-{pi}"); os.makedirs(cdir, exist_ok=True)
@@ -206,11 +222,15 @@ def render_greek_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="c
         if not (lo <= k < hi):
             continue
         vs = verses(ln["html"])
-        sig = hashlib.sha1(json.dumps([vs, R.spec_key(spec), speed, GAP["chunk"], "g2"], ensure_ascii=False).encode()).hexdigest()[:16]
+        sig = hashlib.sha1(json.dumps([vs, R.spec_key(spec), speed, GAP["chunk"], "g2" if lang == "el" else "l1"], ensure_ascii=False).encode()).hexdigest()[:16]
         fn = os.path.join(cdir, f"{ln['i']}.npz")
         if os.path.exists(fn) and str(np.load(fn)["sig"]) == sig:
             continue
-        a, st = render_entry(eng, vs, spec, speed, GAP["chunk"])
+        if lang == "la":
+            from . import latin
+            a, st = render_entry(eng, vs, spec, speed, GAP["chunk"], lambda v: [clean(x) for x in latin.verse_phonemes(v)], 330, 2 if len(vs) > 1 else 1)
+        else:
+            a, st = render_entry(eng, vs, spec, speed, GAP["chunk"])
         np.savez(fn + ".tmp.npz", a=(np.clip(a, -1, 1) * 32767).astype(np.int16), w=np.array(st, np.float32), bad=0, sig=sig)
         os.replace(fn + ".tmp.npz", fn); todo += 1
     log(f"cached lines {lo}-{hi} of {len(lines)} ({todo} newly rendered)")

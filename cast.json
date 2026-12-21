@@ -174,11 +174,58 @@
     "paragraph": 850,
     "speaker_change": 850
    }
+  },
+  "cic-catilinam-lat": {
+   "speed": 0.92,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-officiis-lat": {
+   "speed": 0.92,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "virgil-aeneid-b": {
+   "speed": 0.9,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "virgil-eclogues-b": {
+   "speed": 0.9,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "virgil-georgics-b": {
+   "speed": 0.9,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
   }
  },
  "_note2": "Parmenides: young Socrates = George 50 + Echo 50 (user's pick Y1, 2026-12-17); speakers come from speakers/parm-b.json because the text has no labels.",
  "greek_works": [
   "hesiod-theogony-e",
   "hesiod-works-days-e"
+ ],
+ "latin_works": [
+  "cic-catilinam-lat",
+  "cic-officiis-lat",
+  "virgil-aeneid-b",
+  "virgil-eclogues-b",
+  "virgil-georgics-b"
  ]
 }

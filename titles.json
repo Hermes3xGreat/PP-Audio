@@ -214,5 +214,25 @@
  "hesiod-works-days-e": [
   "Works and Days in Greek",
   "Hesiod"
+ ],
+ "cic-catilinam-lat": [
+  "In Catilinam (Latin)",
+  "Cicero"
+ ],
+ "cic-officiis-lat": [
+  "De Officiis (Latin)",
+  "Cicero"
+ ],
+ "virgil-aeneid-b": [
+  "Aeneid (Latin)",
+  "Virgil"
+ ],
+ "virgil-eclogues-b": [
+  "Eclogues (Latin)",
+  "Virgil"
+ ],
+ "virgil-georgics-b": [
+  "Georgics (Latin)",
+  "Virgil"
  ]
 }
