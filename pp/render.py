@@ -237,7 +237,9 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
     log("cast: " + "; ".join(f"{n} x{cnt.get(n,0)} {spec_key(v)}" for n, v in voices.items()))
     if len(allowed) > 1 and len([n for n in cnt if cnt[n]]) == 1:
         log("WARNING: dialogue with several characters is being read in ONE voice")
-    speed = CAST["speed"]
+    wk = CAST.get("by_work", {}).get(key, {})
+    speed = wk.get("speed", CAST["speed"])
+    GAP = {**CAST["gap_ms"], **wk.get("gap_ms", {})}
     cdir = os.path.join(cache_dir, f"{key}-{pi}"); os.makedirs(cdir, exist_ok=True)
     hi = len(lines) if hi is None else hi
     prev_text, todo = None, 0
@@ -261,7 +263,7 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
                     starts.update(res)
                     audio.append(a); t += len(a) / SR
                     if ci < len(chunks) - 1:
-                        z = np.zeros(int(SR * CAST["gap_ms"]["chunk"] / 1000), np.float32); audio.append(z); t += len(z) / SR
+                        z = np.zeros(int(SR * GAP["chunk"] / 1000), np.float32); audio.append(z); t += len(z) / SR
                 w, nxt = [0.0] * len(toks), None        # silent tokens take the next spoken start
                 for i in range(len(toks) - 1, -1, -1):
                     if i in starts:
@@ -276,7 +278,7 @@ def render_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="cache/r
     log(f"cached lines {lo}-{hi} of {len(lines)} ({todo} newly rendered)")
     if not assemble:
         return None, None
-    gaps = CAST["gap_ms"]
+    gaps = GAP
     audio, t, prev, entries, bad = [], 0.0, None, [], 0
     for ln, who, toks in lines:
         z = np.load(os.path.join(cdir, f"{ln['i']}.npz"))

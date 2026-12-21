@@ -134,6 +134,30 @@
      "am_echo": 0.5
     }
    }
+  },
+  "hesiod-theogony": {
+   "speed": 0.9,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "hesiod-works-days": {
+   "speed": 0.9,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "orphic-theogony": {
+   "speed": 0.9,
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
   }
  },
  "_note2": "Parmenides: young Socrates = George 50 + Echo 50 (user's pick Y1, 2026-12-17); speakers come from speakers/parm-b.json because the text has no labels."
