@@ -34,7 +34,12 @@
   "julian-misopogon": "Julian",
   "julian-galilaeans": "Julian",
   "julian-letters": "Julian",
-  "julian-essays": "Julian"
+  "julian-essays": "Julian",
+  "cic-catilinam-lat": "Latin",
+  "cic-officiis-lat": "Latin",
+  "virgil-aeneid-b": "Latin",
+  "virgil-eclogues-b": "Latin",
+  "virgil-georgics-b": "Latin"
  },
  "pool": [
   {
@@ -181,6 +186,11 @@
     "chunk": 140,
     "paragraph": 600,
     "speaker_change": 850
+   },
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
    }
   },
   "cic-officiis-lat": {
@@ -189,31 +199,54 @@
     "chunk": 140,
     "paragraph": 600,
     "speaker_change": 850
+   },
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
    }
   },
   "virgil-aeneid-b": {
    "speed": 0.9,
    "gap_ms": {
-    "chunk": 140,
+    "chunk": 300,
     "paragraph": 850,
     "speaker_change": 850
-   }
+   },
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "verse_pieces": 1
   },
   "virgil-eclogues-b": {
    "speed": 0.9,
    "gap_ms": {
-    "chunk": 140,
+    "chunk": 300,
     "paragraph": 850,
     "speaker_change": 850
-   }
+   },
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "verse_pieces": 1
   },
   "virgil-georgics-b": {
    "speed": 0.9,
    "gap_ms": {
-    "chunk": 140,
+    "chunk": 300,
     "paragraph": 850,
     "speaker_change": 850
-   }
+   },
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "verse_pieces": 1
   }
  },
  "_note2": "Parmenides: young Socrates = George 50 + Echo 50 (user's pick Y1, 2026-12-17); speakers come from speakers/parm-b.json because the text has no labels.",

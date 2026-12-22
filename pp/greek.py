@@ -228,7 +228,7 @@ def render_greek_part(eng, key, pi, part, parts_all, lo=0, hi=None, cache_dir="c
             continue
         if lang == "la":
             from . import latin
-            a, st = render_entry(eng, vs, spec, speed, GAP["chunk"], lambda v: [clean(x) for x in latin.verse_phonemes(v)], 330, 2 if len(vs) > 1 else 1)
+            a, st = render_entry(eng, vs, spec, speed, GAP["chunk"], lambda v: [clean(x) for x in latin.verse_phonemes(v)], 330, wk.get("verse_pieces", 2) if len(vs) > 1 else 1)
         else:
             a, st = render_entry(eng, vs, spec, speed, GAP["chunk"])
         np.savez(fn + ".tmp.npz", a=(np.clip(a, -1, 1) * 32767).astype(np.int16), w=np.array(st, np.float32), bad=0, sig=sig)
