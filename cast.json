@@ -54,7 +54,16 @@
   "cic-divinatione": "Latin",
   "cic-senectute": "Latin",
   "cic-amicitia": "Latin",
-  "cic-officiis": "Latin"
+  "cic-officiis": "Latin",
+  "porph-abstinence": "Reader",
+  "porph-anebo": "Reader",
+  "porph-cave": "Reader",
+  "porph-faculties": "Reader",
+  "porph-isagoge": "Reader",
+  "porph-lifeplotinus": "Reader",
+  "porph-lifepyth": "Reader",
+  "porph-marcella": "Reader",
+  "porph-sentences": "Reader"
  },
  "pool": [
   {
@@ -449,6 +458,123 @@
    "speed": 0.92,
    "fixed": {
     "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-abstinence": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-anebo": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-cave": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-faculties": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-isagoge": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-lifeplotinus": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-lifepyth": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-marcella": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "porph-sentences": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
      "bm_lewis": 1.0
     }
    },
