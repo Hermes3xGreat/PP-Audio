@@ -39,7 +39,22 @@
   "cic-officiis-lat": "Latin",
   "virgil-aeneid-b": "Latin",
   "virgil-eclogues-b": "Latin",
-  "virgil-georgics-b": "Latin"
+  "virgil-georgics-b": "Latin",
+  "virgil-aeneid": "Latin",
+  "virgil-eclogues": "Latin",
+  "virgil-georgics": "Latin",
+  "cicero-dream-of-scipio": "Latin",
+  "cic-republic": "Latin",
+  "cic-legibus": "Latin",
+  "cic-paradoxa": "Latin",
+  "cic-academica": "Latin",
+  "cic-finibus": "Latin",
+  "cic-tusculan": "Latin",
+  "cic-natdeorum": "Latin",
+  "cic-divinatione": "Latin",
+  "cic-senectute": "Latin",
+  "cic-amicitia": "Latin",
+  "cic-officiis": "Latin"
  },
  "pool": [
   {
@@ -247,6 +262,201 @@
     }
    },
    "verse_pieces": 1
+  },
+  "virgil-aeneid": {
+   "speed": 0.9,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "virgil-eclogues": {
+   "speed": 0.9,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "virgil-georgics": {
+   "speed": 0.9,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 850,
+    "speaker_change": 850
+   }
+  },
+  "cicero-dream-of-scipio": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-republic": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-legibus": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-paradoxa": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-academica": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-finibus": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-tusculan": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-natdeorum": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-divinatione": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-senectute": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-amicitia": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "cic-officiis": {
+   "speed": 0.92,
+   "fixed": {
+    "Latin": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
   }
  },
  "_note2": "Parmenides: young Socrates = George 50 + Echo 50 (user's pick Y1, 2026-12-17); speakers come from speakers/parm-b.json because the text has no labels.",

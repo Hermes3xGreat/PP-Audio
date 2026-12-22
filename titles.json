@@ -234,5 +234,65 @@
  "virgil-georgics-b": [
   "Georgics (Latin)",
   "Virgil"
+ ],
+ "virgil-aeneid": [
+  "The Aeneid",
+  "Virgil"
+ ],
+ "virgil-eclogues": [
+  "The Eclogues",
+  "Virgil"
+ ],
+ "virgil-georgics": [
+  "The Georgics",
+  "Virgil"
+ ],
+ "cicero-dream-of-scipio": [
+  "The Dream of Scipio",
+  "Cicero"
+ ],
+ "cic-republic": [
+  "On the Republic",
+  "Cicero"
+ ],
+ "cic-legibus": [
+  "On the Laws",
+  "Cicero"
+ ],
+ "cic-paradoxa": [
+  "Stoic Paradoxes",
+  "Cicero"
+ ],
+ "cic-academica": [
+  "The Academics",
+  "Cicero"
+ ],
+ "cic-finibus": [
+  "On the Ends of Goods and Evils",
+  "Cicero"
+ ],
+ "cic-tusculan": [
+  "Tusculan Disputations",
+  "Cicero"
+ ],
+ "cic-natdeorum": [
+  "On the Nature of the Gods",
+  "Cicero"
+ ],
+ "cic-divinatione": [
+  "On Divination",
+  "Cicero"
+ ],
+ "cic-senectute": [
+  "On Old Age",
+  "Cicero"
+ ],
+ "cic-amicitia": [
+  "On Friendship",
+  "Cicero"
+ ],
+ "cic-officiis": [
+  "On Duties",
+  "Cicero"
  ]
 }
