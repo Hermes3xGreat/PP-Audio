@@ -63,7 +63,15 @@
   "porph-lifeplotinus": "Reader",
   "porph-lifepyth": "Reader",
   "porph-marcella": "Reader",
-  "porph-sentences": "Reader"
+  "porph-sentences": "Reader",
+  "nicomachean-ethics": "Reader",
+  "politics": "Reader",
+  "poetics": "Reader",
+  "rhetoric": "Reader",
+  "metaphysics": "Reader",
+  "physics": "Reader",
+  "categories": "Reader",
+  "on-interpretation": "Reader"
  },
  "pool": [
   {
@@ -572,6 +580,110 @@
    }
   },
   "porph-sentences": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "nicomachean-ethics": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "politics": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "poetics": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "rhetoric": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "metaphysics": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "physics": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "categories": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "on-interpretation": {
    "speed": 0.92,
    "fixed": {
     "Reader": {

@@ -330,5 +330,37 @@
  "porph-sentences": [
   "Aids to the Study of the Intelligibles",
   "Porphyry"
+ ],
+ "nicomachean-ethics": [
+  "Nicomachean Ethics",
+  "Aristotle"
+ ],
+ "politics": [
+  "Politics",
+  "Aristotle"
+ ],
+ "poetics": [
+  "Poetics",
+  "Aristotle"
+ ],
+ "rhetoric": [
+  "Rhetoric",
+  "Aristotle"
+ ],
+ "metaphysics": [
+  "Metaphysics",
+  "Aristotle"
+ ],
+ "physics": [
+  "Physics",
+  "Aristotle"
+ ],
+ "categories": [
+  "Categories",
+  "Aristotle"
+ ],
+ "on-interpretation": [
+  "On Interpretation",
+  "Aristotle"
  ]
 }
