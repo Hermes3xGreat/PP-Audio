@@ -45,7 +45,24 @@ def _silent_mask(text, label_len):
             mask[k] = True
     return mask
 
+POETIC = {"o’er": "over", "ne’er": "never", "e’er": "ever", "e’en": "even", "th’": "the", "ev’n": "even", "hast’ning": "hastening",
+          "o'er": "over", "ne'er": "never", "e'er": "ever", "e'en": "even", "th'": "the"}
+_APOS = "’'"
+def _poetic(part):
+    """Dryden-style elisions are spelled out so the voice says the full word: provok’d -> provoked, heav’n -> heaven."""
+    core = part.rstrip(",;:.!?)”\"")
+    tail = part[len(core):]
+    low = core.lower()
+    if low in POETIC:
+        w = POETIC[low]; return (w.capitalize() if core[:1].isupper() else w) + tail
+    core = re.sub(r"([A-Za-z])[’'](d|ds)(?![A-Za-z])", lambda m: m.group(1) + ("" if m.group(1).lower() == "e" else "e") + m.group(2), core)
+    core = re.sub(r"([A-Za-z])[’'](?=(?:n|ns|r|rs|ry|ring|rous|ral|ning|ling|rd|ver|vn)(?![A-Za-z]))", lambda m: m.group(1) + "e", core)
+    core = re.sub(r"([A-Za-z])[’'](?=(?:ll|st|th)?(?![A-Za-z]))", lambda m: m.group(0), core)
+    return core + tail
+
 def _speak(part):
+    if "’" in part or "'" in part:
+        part = _poetic(part)
     part = part.replace("Ο", "O").replace("*", "").replace("†", "").replace("‡", "")
     low = part.lower()
     for k, v in ABBR.items():
