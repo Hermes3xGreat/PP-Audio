@@ -71,7 +71,13 @@
   "metaphysics": "Reader",
   "physics": "Reader",
   "categories": "Reader",
-  "on-interpretation": "Reader"
+  "on-interpretation": "Reader",
+  "plot-e1": "Reader",
+  "plot-e2": "Reader",
+  "plot-e3": "Reader",
+  "plot-e4": "Reader",
+  "plot-e5": "Reader",
+  "plot-e6": "Reader"
  },
  "pool": [
   {
@@ -684,6 +690,84 @@
    }
   },
   "on-interpretation": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "plot-e1": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "plot-e2": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "plot-e3": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "plot-e4": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "plot-e5": {
+   "speed": 0.92,
+   "fixed": {
+    "Reader": {
+     "bm_lewis": 1.0
+    }
+   },
+   "gap_ms": {
+    "chunk": 140,
+    "paragraph": 600,
+    "speaker_change": 850
+   }
+  },
+  "plot-e6": {
    "speed": 0.92,
    "fixed": {
     "Reader": {
